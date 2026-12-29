@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Everything the realme GT Neo 3T (spartan) needs on top of PenguinOS celerity: device, vendor, kernel, forks.
+  See README.md.
+-->
+<manifest>
+  <remote name="spartan" fetch="https://github.com/AOSPA-for-realme-GT-Neo-3T" />
+  <remote name="spartan-kernel" fetch="https://github.com/bibindasb" />
+  <remote name="cafebabe" fetch="https://github.com/me-cafebabe-aosp-mainline" revision="lineage-24.0" />
+
+  <!-- spartan device and vendor trees -->
+  <project path="device/realme/spartan" name="device_realme_spartan" remote="spartan" revision="calcite">
+    <!-- Lead from vendor/gms to the Google apps of AOSPA, see below -->
+    <copyfile src="gms/products/gms.mk" dest="vendor/gms/products/gms.mk" />
+    <copyfile src="gms/common/common-vendor.mk" dest="vendor/gms/common/common-vendor.mk" />
+  </project>
+  <project path="vendor/realme/spartan" name="vendor_realme_spartan" remote="spartan" revision="calcite" />
+
+  <!-- Kernel: ACK android18-7.3 with our changes. Built on its own, see BUILD.md. Without its history; A full fetch (unshallow) gets it. -->
+  <project path="kernel/realme/spartan" name="Kernel_sm8250_ack" remote="spartan-kernel" revision="calcite" clone-depth="1" />
+
+  <!-- LineageOS mainline device stack: forked (our changes on top) -->
+  <project path="device/mainline/qcom-common" name="android_device_mainline_qcom-common" remote="spartan" revision="calcite" />
+  <project path="hardware/mainline/common" name="android_hardware_mainline_common" remote="spartan" revision="calcite" />
+  <project path="hardware/mainline/qcom" name="android_hardware_mainline_qcom" remote="spartan" revision="calcite" />
+  <project path="hardware/linaro/libpm" name="android_hardware_linaro_libpm" remote="spartan" revision="calcite" />
+
+  <!-- Display service, buffer allocator and video codecs (V4L2): forked -->
+  <project path="external/drm_hwcomposer-upstream" name="android_external_drm_hwcomposer-upstream" remote="spartan" revision="calcite" />
+  <project path="external/minigbm-upstream" name="android_external_minigbm-upstream" remote="spartan" revision="calcite" />
+  <!-- (AOSP's copy of the codecs only has the old HIDL service) -->
+  <remove-project name="platform/external/v4l2_codec2" optional="true" />
+  <project path="external/v4l2_codec2" name="android_external_v4l2_codec2" remote="spartan" revision="calcite" />
+
+  <!-- LineageOS mainline device stack: unchanged -->
+  <project path="device/mainline/common" name="LineageOS/android_device_mainline_common" remote="github" revision="lineage-24.0" />
+  <project path="kernel/mainline/configs" name="LineageOS/android_kernel_mainline_configs" remote="github" revision="lineage-24.0" />
+  <project path="vendor/mainline" name="LineageOS/android_vendor_mainline" remote="github" revision="lineage-24.0" />
+  <project path="external/linux-firmware-mainline" name="LineageOS/android_external_linux-firmware-mainline" remote="github" revision="lineage-24.0" clone-depth="1" />
+  <project path="external/mesa" name="LineageOS/android_external_mesa" remote="github" revision="lineage-24.0" clone-depth="1" />
+  <project path="external/tinyhal" name="LineageOS/android_external_tinyhal" remote="github" revision="lineage-24.0" />
+  <project path="hardware/sony/timekeep" name="LineageOS/android_hardware_sony_timekeep" remote="github" revision="lineage-24.0" />
+  <project path="external/alsa-lib" name="LineageOS/android_external_alsa-lib" remote="github" revision="lineage-24.0" />
+  <project path="external/alsa-ucm-conf" name="LineageOS/android_external_alsa-ucm-conf" remote="github" revision="lineage-24.0" />
+  <project path="prebuilts/mesa-build-dep" name="LineageOS/android_prebuilts_mesa-build-dep" remote="github" revision="lineage-24.0" clone-depth="1" />
+  <project path="external/libdisplay-info-upstream" name="LineageOS/android_external_libdisplay-info-upstream" remote="github" revision="lineage-24.0" />
+
+  <!-- Sensors (libssc) and RIL (ModemManager + mm-radio): forked -->
+  <project path="external/mainline-hw-deps/libssc" name="android_external_libssc" remote="spartan" revision="calcite" />
+  <project path="external/mainline-hw-deps/ModemManager" name="android_external_ModemManager" remote="spartan" revision="calcite" />
+  <project path="hardware/mainline/mm-radio" name="android_hardware_mainline_mm-radio" remote="spartan" revision="calcite" />
+
+  <!-- Sensors and RIL dependencies: unchanged -->
+  <project path="external/mainline-hw-deps/glib" name="android_external_glib" remote="cafebabe" revision="main" />
+  <project path="external/mainline-hw-deps/libqmi" name="android_external_libqmi" remote="cafebabe" revision="main" />
+  <project path="external/mainline-hw-deps/libqrtr-glib" name="android_external_libqrtr-glib" remote="cafebabe" revision="main" />
+  <project path="external/mainline-hw-deps/protobuf-c" name="android_external_protobuf-c" remote="cafebabe" revision="master" />
+  <project path="external/mainline-hw-deps/dbus" name="android_external_dbus" remote="cafebabe" revision="lineage-24.0" />
+
+  <!-- CAF repos that a mainline (ACK) device never builds. Their Android.bp
+       files need modules from the per-SoC hardware/qcom-caf repos, which only
+       CAF devices pull in through their platform beans. -->
+  <remove-project name="proprietary_vendor_qcom_common" optional="true" />
+  <remove-project name="AOSPA/android_vendor_qcom-opensource_dataservices" optional="true" />
+  <remove-project name="AOSPA/android_vendor_qcom_opensource_data-ipa-cfg-mgr" optional="true" />
+  <remove-project name="AOSPA/android_vendor_qcom_opensource_libvmmem" optional="true" />
+  <remove-project name="AOSPA/android_hardware_qcom_thermal" optional="true" />
+
+  <!-- The same under the names PenguinOS gives them -->
+  <remove-project name="Project-PenguinOS/vendor_qcom_common" optional="true" />
+  <remove-project name="Project-PenguinOS/android_vendor_qcom_opensource_libvmmem" optional="true" />
+
+  <!-- LineageOS hardware pieces the device tree uses, missing from AOSPA -->
+  <project path="hardware/lineage/generic-ims" name="LineageOS/android_hardware_lineage_generic-ims" remote="github" revision="lineage-24.0" />
+
+  <!-- PenguinOS keeps its Google apps in a closed repository. Use those of AOSPA instead. -->
+  <remove-project name="PenguinOS/android_vendor_gms" optional="true" />
+  <project path="vendor/google/gms" name="android_vendor_google_gms" remote="blobs" revision="calcite" clone-depth="1" />
+</manifest>
