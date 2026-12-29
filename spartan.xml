@@ -51,7 +51,7 @@
   <project path="hardware/mainline/mm-radio" name="android_hardware_mainline_mm-radio" remote="spartan" revision="calcite" />
 
   <!-- Sensors and RIL dependencies: unchanged -->
-  <project path="external/mainline-hw-deps/glib" name="android_external_glib" remote="cafebabe" revision="main" />
+  <project path="external/mainline-hw-deps/glib" name="android_external_glib" remote="spartan" revision="calcite" />
   <project path="external/mainline-hw-deps/libqmi" name="android_external_libqmi" remote="cafebabe" revision="main" />
   <project path="external/mainline-hw-deps/libqrtr-glib" name="android_external_libqrtr-glib" remote="cafebabe" revision="main" />
   <project path="external/mainline-hw-deps/protobuf-c" name="android_external_protobuf-c" remote="cafebabe" revision="master" />
