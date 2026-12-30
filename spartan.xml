@@ -32,6 +32,9 @@
   <remove-project name="platform/external/v4l2_codec2" optional="true" />
   <project path="external/v4l2_codec2" name="android_external_v4l2_codec2" remote="spartan" revision="calcite" />
 
+  <!-- Camera HAL: its own repository, same path as before -->
+  <project path="device/realme/spartan/camera" name="device_realme_spartan_camera" remote="spartan" revision="calcite" />
+
   <!-- LineageOS mainline device stack: unchanged -->
   <project path="device/mainline/common" name="LineageOS/android_device_mainline_common" remote="github" revision="lineage-24.0" />
   <project path="kernel/mainline/configs" name="LineageOS/android_kernel_mainline_configs" remote="github" revision="lineage-24.0" />
